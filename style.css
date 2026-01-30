@@ -1,0 +1,212 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+#game {
+    display: block;
+    background: #0a0a0f;
+}
+
+#ui {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+#stats {
+    display: flex;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    flex-shrink: 0;
+    height: 50px;
+    align-items: center;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat .label {
+    color: #666;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.stat .value {
+    color: #4ecca3;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.stat .value.level-display {
+    color: #f39c12;
+    font-size: 24px;
+    text-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+}
+
+.bar-container {
+    width: 120px;
+    height: 12px;
+    background: #222;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.hp-bar {
+    background: linear-gradient(90deg, #e74c3c, #c0392b);
+    width: 100%;
+}
+
+#addons {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    width: 160px;
+    max-height: 120px;
+    overflow: hidden;
+}
+
+.addon-header {
+    color: #666;
+    font-size: 10px;
+    margin-bottom: 6px;
+    letter-spacing: 2px;
+}
+
+#addon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 85px;
+    overflow-y: auto;
+}
+
+#addon-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+#addon-list::-webkit-scrollbar-track {
+    background: #222;
+}
+
+#addon-list::-webkit-scrollbar-thumb {
+    background: #4ecca3;
+    border-radius: 2px;
+}
+
+.addon-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 6px;
+    background: rgba(78, 204, 163, 0.1);
+    border-radius: 3px;
+    font-size: 10px;
+}
+
+.addon-item .name {
+    color: #4ecca3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.addon-item .count {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1px 5px;
+    border-radius: 8px;
+    font-size: 9px;
+    flex-shrink: 0;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    z-index: 100;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay h1 {
+    font-size: 72px;
+    color: #4ecca3;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(78, 204, 163, 0.5);
+}
+
+.overlay p {
+    color: #888;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.overlay .controls {
+    margin: 30px 0;
+    text-align: left;
+}
+
+.overlay .controls p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.overlay button {
+    margin-top: 30px;
+    padding: 15px 50px;
+    font-size: 18px;
+    font-family: inherit;
+    background: #4ecca3;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.overlay button:hover {
+    background: #3db892;
+    transform: scale(1.05);
+}

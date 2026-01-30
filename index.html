@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavy Metal - Roguelike Shooter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game"></canvas>
+        <div id="ui">
+            <div id="stats">
+                <div class="stat">
+                    <span class="label">HP</span>
+                    <div class="bar-container">
+                        <div class="bar hp-bar" id="hp-bar"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="label">Level</span>
+                    <span class="value level-display" id="level">1</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Wave</span>
+                    <span class="value" id="wave">1</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Kills</span>
+                    <span class="value" id="kills">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Weight</span>
+                    <span class="value" id="weight">0 kg</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Recoil</span>
+                    <span class="value" id="recoil">100%</span>
+                </div>
+            </div>
+            <div id="addons">
+                <div class="addon-header">ADDONS</div>
+                <div id="addon-list"></div>
+            </div>
+        </div>
+        <div id="start-screen" class="overlay">
+            <h1>HEAVY METAL</h1>
+            <p>Stack addons. Get heavy. Stay alive.</p>
+            <div class="controls">
+                <p><strong>WASD / Left Stick</strong> - Move</p>
+                <p><strong>Mouse / Right Stick</strong> - Aim</p>
+                <p><strong>Click / RT / A</strong> - Shoot</p>
+                <p><strong>E / LT / B</strong> - Pick up addon</p>
+            </div>
+            <button id="start-btn">START</button>
+        </div>
+        <div id="death-screen" class="overlay hidden">
+            <h1>DEAD</h1>
+            <p>Level <span id="final-level">1</span> - Wave <span id="final-wave">1</span></p>
+            <p>Kills: <span id="final-kills">0</span></p>
+            <p>Total weight carried: <span id="final-weight">0</span> kg</p>
+            <button id="restart-btn">TRY AGAIN</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
